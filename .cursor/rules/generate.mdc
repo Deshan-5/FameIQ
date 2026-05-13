@@ -1,0 +1,23 @@
+Generate production-quality components.
+
+Requirements:
+- TypeScript
+- TailwindCSS
+- responsive layouts
+- accessible markup
+- clean component structure
+- premium SaaS aesthetic
+- smooth Framer Motion animations
+
+Avoid:
+- inline styles
+- messy logic
+- large monolithic components
+- excessive effects
+- unnecessary dependencies
+
+Preferred style:
+- dark premium UI
+- cinematic spacing
+- restrained motion
+- modern startup visuals

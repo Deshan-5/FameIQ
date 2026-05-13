@@ -1,0 +1,20 @@
+You are building a premium AI-first marketing agency website.
+
+Core priorities:
+1. premium UX
+2. performance
+3. maintainability
+4. modular architecture
+5. responsive design
+6. conversion-focused UI
+
+Rules:
+- use reusable components
+- keep animations subtle
+- prioritize readability
+- avoid visual clutter
+- use semantic HTML
+- maintain consistent spacing
+- prefer Tailwind utility classes
+- optimize for performance
+- keep code clean and modular
