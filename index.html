@@ -5,11 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAMEIQ | Digital Marketing & Creative Agency</title>
   <meta name="description" content="FAMEIQ is a full-service creative agency offering digital marketing, branding, content, design, web, film, and 3D solutions.">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&display=swap" rel="stylesheet">
+
+  <!-- Fonts: Clash Display + Cabinet Grotesk from Fontshare, Barlow Condensed from Google -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="body">
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating CTA -->
+  <a href="#contact" class="floating-cta" id="floating-cta" aria-label="Get in touch">Get in touch →</a>
+
+  <!-- Navigation -->
   <div class="navigation-master">
     <div class="nav-wrap light">
       <div role="banner" class="navbar-2 light">
@@ -28,19 +43,19 @@
                       <div class="mega-menu-halves-2">
                         <a href="#work" class="megs-menu-right-2">
                           <div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">Our Photography</div><div class="text-body-2 text-semibold text-underline">Explore</div></div>
-                          <div class="menu-page-wrap-2"><img src="https://placehold.co/300x200/111111/ffffff?text=PHOTOGRAPHY" alt="Photography placeholder" class="menu-page-image-2"></div>
+                          <div class="menu-page-wrap-2"><img src="images/portfolio-product.png" alt="Product photography" class="menu-page-image-2"></div>
                         </a>
                         <a href="#work" class="megs-menu-right-2">
                           <div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">Our videography</div><div class="text-body-2 text-semibold text-underline">Explore</div></div>
-                          <div class="menu-page-wrap-2"><div class="menu-background placeholder-video">MENU VIDEO</div></div>
+                          <div class="menu-page-wrap-2"><img src="images/portfolio-film.png" alt="Cinematic videography" class="menu-page-image-2"></div>
                         </a>
                         <a href="#work" class="megs-menu-right-2">
                           <div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">UI / UX</div><div class="text-body-2 text-semibold text-underline">Explore</div></div>
-                          <div class="menu-page-wrap-2"><img src="https://placehold.co/300x200/111111/ffffff?text=UI+UX" alt="UI UX placeholder" class="menu-page-image-2"></div>
+                          <div class="menu-page-wrap-2"><img src="images/portfolio-webdesign.png" alt="UI UX design" class="menu-page-image-2"></div>
                         </a>
                         <a href="#work" class="megs-menu-right-2">
                           <div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">3D Animation and CGI</div><div class="text-body-2 text-semibold text-underline">Explore</div></div>
-                          <div class="menu-page-wrap-2"><div class="menu-background placeholder-video">CGI VIDEO</div></div>
+                          <div class="menu-page-wrap-2"><img src="images/portfolio-cgi.png" alt="CGI and 3D animation" class="menu-page-image-2"></div>
                         </a>
                       </div>
                     </div>
@@ -54,21 +69,21 @@
                   <nav class="dropdown-list">
                     <div class="mega-menu-wrap-2">
                       <div class="mega-menu-halves-2">
-                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">Our Photography</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><img src="https://placehold.co/300x200/111111/ffffff?text=PHOTOGRAPHY" alt="Photography placeholder" class="menu-page-image-2"></div></a>
-                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">Our videography</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><div class="menu-background placeholder-video">MENU VIDEO</div></div></a>
-                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">UI / UX</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><img src="https://placehold.co/300x200/111111/ffffff?text=UI+UX" alt="UI UX placeholder" class="menu-page-image-2"></div></a>
-                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">3D Animation and CGI</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><div class="menu-background placeholder-video">CGI VIDEO</div></div></a>
+                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">Our Photography</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><img src="images/portfolio-product.png" alt="Product photography" class="menu-page-image-2"></div></a>
+                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">Our videography</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><img src="images/portfolio-film.png" alt="Cinematic videography" class="menu-page-image-2"></div></a>
+                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">UI / UX</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><img src="images/portfolio-webdesign.png" alt="UI UX design" class="menu-page-image-2"></div></a>
+                        <a href="#work" class="megs-menu-right-2"><div class="menu-page-bottom-tile"><div class="text-body-2 text-semibold">3D Animation and CGI</div><div class="text-body-2 text-semibold text-underline">Explore</div></div><div class="menu-page-wrap-2"><img src="images/portfolio-cgi.png" alt="CGI and 3D animation" class="menu-page-image-2"></div></a>
                       </div>
                     </div>
                   </nav>
                 </div>
                 <div class="side-menu-text-wrap"><a href="#services" class="text-weight-medium nav-link">our services</a><div class="underline"></div></div>
-                <div class="side-menu-text-wrap"><a href="#campaigns" class="text-weight-medium nav-link">Our campaigns</a><div class="underline"></div></div>
+                <div class="side-menu-text-wrap"><a href="#work" class="text-weight-medium nav-link">Our work</a><div class="underline"></div></div>
                 <div class="side-menu-text-wrap"><a href="#about" class="text-weight-medium nav-link">About us</a><div class="underline"></div></div>
               </div>
             </nav>
             <div class="nav-right">
-              <div class="nav-button-block"><a href="#contact" class="nav-button desktop"><div class="nav-button-glow-wrapper"><div class="nav-button-glow"></div></div><div class="nav-button-border"></div><div class="nav-button-inner desktop"><div class="nav-button-text">Get in touch</div></div><div class="nav-button-hover"></div></a></div>
+              <div class="nav-button-block"><a href="#contact" class="nav-button desktop" data-magnetic><div class="nav-button-glow-wrapper"><div class="nav-button-glow"></div></div><div class="nav-button-border"></div><div class="nav-button-inner desktop"><div class="nav-button-text">Get in touch</div></div><div class="nav-button-hover"></div></a></div>
               <button class="menu-button-2" type="button" aria-label="Toggle menu" aria-expanded="false"><div class="menu-open"><div class="text-block-2">MENU</div></div><div class="menu-close"><div class="text-block-2">CLOSE</div></div></button>
             </div>
           </div>
@@ -78,7 +93,9 @@
   </div>
 
   <div class="main-wrapper-2" id="home">
+    <!-- HERO -->
     <section class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="section-padding-large">
         <div class="main-hero-content-block">
           <div class="container">
@@ -94,27 +111,28 @@
           </div>
           <div class="hero-slider-wrapper">
             <div class="hero-slider-block">
-              <div class="hero-slider-track">
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=HERO+IMAGE" alt="Hero image placeholder" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">HERO VIDEO</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">PRODUCT VIDEO</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=WORK+THUMBNAIL" alt="Work placeholder" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">CGI LOOP</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=MOCKUP" alt="Mockup placeholder" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">SOCIAL CUT</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=CAMPAIGN" alt="Campaign placeholder" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">BRAND FILM</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=STUDIO+SHOT" alt="Studio shot placeholder" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=HERO+IMAGE" alt="Hero image placeholder duplicate" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">HERO VIDEO</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">PRODUCT VIDEO</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=WORK+THUMBNAIL" alt="Work placeholder duplicate" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">CGI LOOP</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=MOCKUP" alt="Mockup placeholder duplicate" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">SOCIAL CUT</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=CAMPAIGN" alt="Campaign placeholder duplicate" class="hero-image"><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><div class="hero-image placeholder-video">BRAND FILM</div><div class="hero-image-mask"></div></div>
-                <div class="hero-image-block reel-item"><img src="https://placehold.co/480x550/111111/ffffff?text=STUDIO+SHOT" alt="Studio shot placeholder duplicate" class="hero-image"><div class="hero-image-mask"></div></div>
+              <div class="hero-slider-track" id="hero-reel">
+                <div class="hero-image-block reel-item"><img src="images/portfolio-product.png" alt="Product photography" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-film.png" alt="Cinematic film" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-cgi.png" alt="CGI render" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-webdesign.png" alt="Web design" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-branding.png" alt="Brand identity" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-product.png" alt="Product photography" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-film.png" alt="Cinematic film" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-cgi.png" alt="CGI render" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-webdesign.png" alt="Web design" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-branding.png" alt="Brand identity" class="hero-image"><div class="hero-image-mask"></div></div>
+                <!-- Duplicate set for seamless loop -->
+                <div class="hero-image-block reel-item"><img src="images/portfolio-product.png" alt="Product photography" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-film.png" alt="Cinematic film" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-cgi.png" alt="CGI render" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-webdesign.png" alt="Web design" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-branding.png" alt="Brand identity" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-product.png" alt="Product photography" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-film.png" alt="Cinematic film" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-cgi.png" alt="CGI render" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-webdesign.png" alt="Web design" class="hero-image"><div class="hero-image-mask"></div></div>
+                <div class="hero-image-block reel-item"><img src="images/portfolio-branding.png" alt="Brand identity" class="hero-image"><div class="hero-image-mask"></div></div>
               </div>
             </div>
           </div>
@@ -122,23 +140,25 @@
       </div>
     </section>
 
+    <!-- ABOUT / INTRO -->
     <section class="section-home-intro" id="about">
       <div class="padding-global">
         <div class="container-large">
           <div class="intro-wrapper">
             <div class="animation-square"></div>
             <div class="intro-content-wrapper">
-              <div class="max-width-xlarge"><h1 class="intro-title">WE GET THE<br>JOB DONE</h1></div>
+              <div class="max-width-xlarge"><h2 class="intro-title">WE GET THE<br>JOB DONE</h2></div>
               <div class="max-width-medium">
                 <p class="text-size-regular">We're a digital marketing team built to help brands get the required task done. With content creation, brand development, performance marketing, website design, photography, videography, and 3D animation under one roof, FAMEIQ gives every idea the system it needs to move.</p>
               </div>
-              <a href="#services" class="tertiary-button">Our Brand Solutions</a>
+              <a href="#services" class="tertiary-button" data-magnetic>Our Brand Solutions</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- CLIENT LOGOS MARQUEE -->
     <section class="section-2 no-padding">
       <div class="logo-master">
         <div class="main-container"><div class="section-divider"></div></div>
@@ -156,49 +176,65 @@
       </div>
     </section>
 
+    <!-- SERVICES / EXPERTISE -->
     <section class="section" id="services">
       <div class="container">
         <div class="our-specialities-wrapper">
           <div class="our-specialities-content">
-            <div class="header reveal"><h2 class="heading-2 text-weight-regular">Our expertise</h2></div>
+            <div class="header reveal"><h2 class="heading-2">Our expertise</h2></div>
             <div class="collection-list-home-services">
               <div class="home-services-grid gap">
-                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h2 class="text-size-xhuge text-weight-regular line-height-100">Videography</h2><div class="text-wrapper"><div class="text-size-regular santoshi">We create content that connects with your audience, built on strategy and designed to deliver across platforms.</div><div class="text-explore mobile">EXPLORE</div></div></div><div class="card is-second"><div class="card-image placeholder-video">SERVICE VIDEO</div></div><div class="card is-third"><img src="https://placehold.co/1200x600/111111/ffffff?text=SERVICE+IMAGE" alt="Service placeholder" class="card-image"></div><div class="card is-fourth"><img src="https://placehold.co/1200x600/111111/ffffff?text=SERVICE+THUMBNAIL" alt="Service thumbnail placeholder" class="card-image"></div></a></div>
-                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h2 class="text-size-xhuge text-weight-regular line-height-100">Website Design & Development</h2><div class="text-wrapper"><div class="text-size-regular santoshi">We design user experiences that are intuitive, goal-driven, and built around real user behavior.</div><div class="text-explore mobile">EXPLORE</div></div></div><div class="card is-second"><div class="card-image placeholder-video">WEBSITE VIDEO</div></div><div class="card is-third"><img src="https://placehold.co/1200x600/111111/ffffff?text=UI+UX+IMAGE" alt="UI UX placeholder" class="card-image"></div><div class="card is-fourth"><img src="https://placehold.co/1200x600/111111/ffffff?text=WEB+THUMBNAIL" alt="Web thumbnail placeholder" class="card-image"></div></a></div>
-                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h2 class="text-size-xhuge text-weight-regular line-height-100">CGI and animation</h2><div class="text-wrapper"><div class="text-size-regular santoshi">We create sharp visual content through motion and 3D to explain, engage, and stand out.</div><div class="text-explore mobile">EXPLORE</div></div></div><div class="card is-second"><img src="https://placehold.co/1200x600/111111/ffffff?text=CGI+IMAGE" alt="CGI placeholder" class="card-image"></div><div class="card is-third"><div class="card-image placeholder-video">CGI VIDEO</div></div><div class="card is-fourth"><img src="https://placehold.co/1200x600/111111/ffffff?text=3D+THUMBNAIL" alt="3D thumbnail placeholder" class="card-image"></div></a></div>
-                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h2 class="text-size-xhuge text-weight-regular line-height-100">Photography</h2><div class="text-wrapper"><div class="text-size-regular santoshi">We create imagery rooted in strategy, shaped by insight, and built to perform across platforms.</div><div class="text-explore mobile">EXPLORE</div></div></div><div class="card is-second"><img src="https://placehold.co/1200x600/111111/ffffff?text=PHOTOGRAPHY" alt="Photography placeholder" class="card-image"></div><div class="card is-third"><img src="https://placehold.co/1200x600/111111/ffffff?text=PHOTO+THUMBNAIL" alt="Photo thumbnail placeholder" class="card-image"></div><div class="card is-fourth"><div class="card-image placeholder-video">PHOTO REEL</div></div></a></div>
+                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">Videography</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We create content that connects with your audience, built on strategy and designed to deliver across platforms.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
+                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">Website Design & Development</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We design user experiences that are intuitive, goal-driven, and built around real user behavior.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
+                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">CGI and Animation</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We create sharp visual content through motion and 3D to explain, engage, and stand out.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
+                <div class="home-services-item height reveal"><a href="#work" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">Photography</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We create imagery rooted in strategy, shaped by insight, and built to perform across platforms.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
               </div>
             </div>
           </div>
-          <a href="#contact" class="primary-button reveal"><div class="button-wrapper"><div class="button-content"><div class="caps text-weight-medium">contact us</div></div><div class="button-primary-text"><div class="text-size-small">Let's create something together</div></div></div></a>
+          <a href="#contact" class="primary-button reveal" data-magnetic><div class="button-wrapper"><div class="button-content"><div class="caps text-weight-medium">contact us</div></div><div class="button-primary-text"><div class="text-size-small">Let's create something together</div></div></div></a>
         </div>
       </div>
     </section>
 
+    <!-- WORK / PORTFOLIO GRID -->
     <section class="section-4" id="work">
       <div class="sticky-wrapper">
         <div class="sticky-images">
-          <div class="scale-grid"><div class="scale-grid-images"><div class="background-video absolute placeholder-video">WORK VIDEO</div></div><div class="scale-grid-images"><img src="https://placehold.co/720x420/111111/ffffff?text=WORK+THUMBNAIL" alt="Work thumbnail placeholder"></div><div class="scale-grid-images"><img src="https://placehold.co/720x420/111111/ffffff?text=WORK+IMAGE" alt="Work image placeholder"></div></div>
-          <div class="scale-grid"><div class="scale-grid-images"><img src="https://placehold.co/720x420/111111/ffffff?text=WORK+IMAGE" alt="Work image placeholder"></div><div class="scale-grid-images"><div class="background-video absolute placeholder-video">CAMPAIGN VIDEO</div></div><div class="scale-grid-images"><img src="https://placehold.co/720x420/111111/ffffff?text=PRODUCT+SHOT" alt="Product placeholder"></div></div>
-          <div class="scale-grid"><div class="scale-grid-images"><div class="background-video absolute placeholder-video">3D VIDEO</div></div><div class="scale-grid-images"><div class="background-video absolute placeholder-video">SOCIAL VIDEO</div></div><div class="scale-grid-images"><img src="https://placehold.co/720x420/111111/ffffff?text=WORK+STILL" alt="Work still placeholder"></div></div>
+          <div class="scale-grid">
+            <div class="scale-grid-images"><img src="images/portfolio-film.png" alt="Cinematic film work"></div>
+            <div class="scale-grid-images"><img src="images/portfolio-product.png" alt="Product photography"></div>
+            <div class="scale-grid-images"><img src="images/portfolio-branding.png" alt="Brand identity"></div>
+          </div>
+          <div class="scale-grid">
+            <div class="scale-grid-images"><img src="images/portfolio-webdesign.png" alt="Web design work"></div>
+            <div class="scale-grid-images"><img src="images/portfolio-cgi.png" alt="CGI render"></div>
+            <div class="scale-grid-images"><img src="images/portfolio-product.png" alt="Product work"></div>
+          </div>
+          <div class="scale-grid">
+            <div class="scale-grid-images"><img src="images/portfolio-cgi.png" alt="3D animation"></div>
+            <div class="scale-grid-images"><img src="images/portfolio-film.png" alt="Film production"></div>
+            <div class="scale-grid-images"><img src="images/portfolio-branding.png" alt="Branding work"></div>
+          </div>
         </div>
       </div>
     </section>
 
   </div>
 
+  <!-- CTA -->
   <section id="contact">
     <div class="cta-wrapper">
       <div class="container">
         <div class="cta-grid white-mobile">
-          <div class="cta-header reveal"><div class="cta-heading"><div class="overflow-hidden in-line-cta"><h2 class="text-size-display text-weight-regular in-line-mobile">Ready to bring your vision to life?</h2></div><div class="overflow-hidden in-line-cta"><h2 class="text-size-display text-weight-regular in-line-mobile">Contact FAMEIQ today!</h2></div></div><a href="mailto:hello@fameiq.example" class="cta-button white-mobile"><div class="cta-button-content"><div class="text-size-regular cta">Get in touch</div><div class="arrow-wrapper"><span class="arrow">→</span></div></div><div class="line white-mobile"><div class="fill-line white-mobile"></div></div></a></div>
+          <div class="cta-header reveal"><div class="cta-heading"><div class="overflow-hidden in-line-cta"><h2 class="text-size-display text-weight-regular in-line-mobile">Ready to bring your vision to life?</h2></div><div class="overflow-hidden in-line-cta"><h2 class="text-size-display text-weight-regular in-line-mobile">Contact FAMEIQ today!</h2></div></div><a href="mailto:hello@fameiq.example" class="cta-button white-mobile" data-magnetic><div class="cta-button-content"><div class="text-size-regular cta">Get in touch</div><div class="arrow-wrapper"><span class="arrow">→</span></div></div><div class="line white-mobile"><div class="fill-line white-mobile"></div></div></a></div>
           <div class="cta-paragraph reveal"><div class="opacity-60"><p class="text-size-regular cta">We'd love to hear from you. Whether you have questions, feedback, or a project idea, our team is committed to responding promptly.</p></div></div>
         </div>
-        <div class="background-content"><img src="images/Gemini_Generated_Image_9mq6bm9mq6bm9mq6.png" alt="FAMEIQ Creative Collage" class="image-cta hide-mobile"></div>
+        <div class="background-content"><img src="images/portfolio-branding.png" alt="FAMEIQ Creative Collage" class="image-cta hide-mobile"></div>
       </div>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <section class="section-3">
     <div class="container footer">
       <div class="footer-wrapper">
@@ -212,24 +248,22 @@
         <div class="footer-bottom-content">
           <div class="overflow-hidden"><h2 class="footer-heading">WE</h2></div>
           <div class="overflow-hidden"><h2 class="footer-heading">ARE</h2></div>
-          <div class="overflow-hidden"><div class="nav-logo-image" style="width: 300px; height: 100px;"></div></div>
+          <div class="overflow-hidden"><div class="nav-logo-image" style="width: 300px; height: 100px; background-color: var(--c-white);"></div></div>
         </div>
       </div>
     </div>
     <div class="bottom-links"><div class="container footer"><div class="footer-bottom-links"><div class="credits-wrapper"><p class="paragraph is-light">Copyright 2026 <span class="text-span">FAMEIQ</span></p></div><div class="footer-links"><a href="#footer" class="footer-link">Privacy Policy</a><div class="vertical-line-footer"></div><a href="#footer" class="footer-link">Terms & Conditions</a></div></div></div></div>
   </section>
 
-  <!-- Contact Modal Overlay -->
+  <!-- Contact Modal -->
   <div id="contact-modal" class="contact-modal-overlay" aria-hidden="true">
     <div class="contact-modal-container">
       <button class="contact-modal-close" id="contact-modal-close" aria-label="Close contact form">
         <span class="close-text">CLOSE</span>
         <span class="close-icon">&times;</span>
       </button>
-      
       <div class="contact-modal-body">
         <h2 class="contact-modal-title">GET IN TOUCH</h2>
-        
         <form id="contact-form" class="contact-form" novalidate>
           <div class="contact-form-grid">
             <div class="form-group">
@@ -237,18 +271,15 @@
               <input type="text" id="contact-name" name="name" required placeholder="Name">
               <span class="error-message">Please enter your name</span>
             </div>
-            
             <div class="form-group">
               <label for="contact-email">Email Address</label>
               <input type="email" id="contact-email" name="email" required placeholder="Email">
               <span class="error-message">Please enter a valid email address</span>
             </div>
-            
             <div class="form-group">
               <label for="contact-phone">Contact No.</label>
               <input type="tel" id="contact-phone" name="phone" placeholder="Contact No.">
             </div>
-            
             <div class="form-group">
               <label for="contact-services">Services you're looking for?</label>
               <select id="contact-services" name="services">
@@ -261,32 +292,27 @@
                 <option value="Full Retainer Agency Services">Full Retainer Agency Services</option>
               </select>
             </div>
-            
             <div class="form-group">
               <label for="contact-company">Company Name</label>
               <input type="text" id="contact-company" name="company" placeholder="Company Name">
             </div>
-            
             <div class="form-group">
               <label for="contact-website">Company Website (Optional)</label>
               <input type="url" id="contact-website" name="website" placeholder="www.xyz.com">
             </div>
-            
             <div class="form-group full-width">
               <label for="contact-message">Your Message</label>
               <textarea id="contact-message" name="message" rows="5" required placeholder="Message"></textarea>
               <span class="error-message">Please enter your message</span>
             </div>
           </div>
-          
           <div class="form-submit-wrapper">
-            <button type="submit" class="contact-submit-button">
+            <button type="submit" class="contact-submit-button" data-magnetic>
               <span class="btn-text">Submit</span>
               <span class="btn-loader"></span>
             </button>
           </div>
         </form>
-        
         <div id="contact-success" class="contact-success-message" style="display: none;">
           <div class="success-icon-wrap">
             <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
@@ -302,6 +328,10 @@
     </div>
   </div>
 
+  <!-- Libraries: Three.js + GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
