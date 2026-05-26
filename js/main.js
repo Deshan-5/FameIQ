@@ -16,22 +16,56 @@
     }
   }
 
+  let currentTheme = 'light';
+  let updateParticlesTheme = null;
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    currentTheme = theme;
+    
+    // Update particles if callback is registered
+    if (typeof updateParticlesTheme === 'function') {
+      updateParticlesTheme(theme);
+    }
+  }
+
+  function initTheme() {
+    const toggleBtn = document.getElementById('theme-toggle');
+    
+    // Determine initial theme
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    
+    // Apply theme
+    setTheme(initialTheme);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
+      });
+    }
+  }
+
   onReady(() => {
     // Register GSAP plugins
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
     }
 
+    initTheme();
     initCustomCursor();
     initScrollProgress();
-    initFloatingCTA();
+    // initFloatingCTA();
     initMobileMenu();
     initSmoothScroll();
     initHeaderScroll();
     initContactModal();
     initScrollAnimations();
     initHeroReel();
-    initParticleField();
+    // initParticleField();
     initMagneticButtons();
   });
 
@@ -182,9 +216,9 @@
             header.classList.remove('nav-hidden');
           }
           if (currentScroll > 50) {
-            header.style.background = 'rgba(10, 10, 15, 0.85)';
+            header.classList.add('nav-scrolled');
           } else {
-            header.style.background = 'rgba(10, 10, 15, 0.6)';
+            header.classList.remove('nav-scrolled');
           }
           lastScroll = currentScroll;
           ticking = false;
@@ -198,19 +232,31 @@
      SCROLL REVEAL ANIMATIONS (IntersectionObserver + GSAP fallback)
      ========================================================================== */
   function initScrollAnimations() {
-    // Intro section color transition
+    // Intro section color transition (circle-expand gold background)
     const introSection = document.querySelector('.section-home-intro');
     if (introSection) {
-      const introObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            introSection.classList.add('expanded');
-          } else {
-            introSection.classList.remove('expanded');
-          }
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        // Use GSAP ScrollTrigger for smooth scrubbed animation
+        ScrollTrigger.create({
+          trigger: introSection,
+          start: 'top 80%',
+          end: 'top 30%',
+          onEnter: () => introSection.classList.add('expanded'),
+          onLeaveBack: () => introSection.classList.remove('expanded'),
         });
-      }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
-      introObserver.observe(introSection);
+      } else {
+        // Fallback to IntersectionObserver
+        const introObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              introSection.classList.add('expanded');
+            } else {
+              introSection.classList.remove('expanded');
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -20% 0px' });
+        introObserver.observe(introSection);
+      }
     }
 
     // Reveal animations
@@ -343,12 +389,12 @@
       const halfCount = Math.floor(items.length / 2);
       let totalWidth = 0;
       for (let i = 0; i < halfCount; i++) {
-        totalWidth += items[i].offsetWidth + 24; // gap
+        totalWidth += items[i].offsetWidth + 40; // gap matches CSS gap (40px)
       }
 
       const tl = gsap.to(track, {
         x: -totalWidth,
-        duration: 30,
+        duration: 55, // Slower marquee duration
         ease: 'none',
         repeat: -1,
         modifiers: {
@@ -451,6 +497,28 @@
     });
     const particles2 = new THREE.Points(geometry2, material2);
     scene.add(particles2);
+
+    // Dynamic theme adjustment for particles
+    updateParticlesTheme = function (theme) {
+      if (theme === 'dark') {
+        material.color.setHex(0x7000FF);
+        material.blending = THREE.AdditiveBlending;
+        material2.color.setHex(0x3a0080);
+        material2.blending = THREE.AdditiveBlending;
+        material2.opacity = 0.25;
+      } else {
+        material.color.setHex(0x7000FF);
+        material.blending = THREE.NormalBlending;
+        material2.color.setHex(0x999999);
+        material2.blending = THREE.NormalBlending;
+        material2.opacity = 0.15;
+      }
+      material.needsUpdate = true;
+      material2.needsUpdate = true;
+    };
+
+    // Apply current theme properties on start
+    updateParticlesTheme(currentTheme);
 
     // Mouse interaction
     let mouseX = 0, mouseY = 0;
