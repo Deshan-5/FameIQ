@@ -771,6 +771,20 @@ section,
     inset 8px 8px 12px rgba(255, 255, 255, 0.98);
   border: 1px solid rgba(255, 255, 255, 0.5);
   pointer-events: none;
+  overflow: hidden; /* Ensure noise stays within cloud bounds */
+}
+
+/* Base Noise Texture for organic feel */
+.cloud-puff::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  transition: opacity 2.0s ease;
 }
 
 /* Cloud 1 (Medium - High) */
@@ -1486,17 +1500,50 @@ section,
 
 /* Stormy clouds morph */
 .intro-cloud, .cloud-puff {
-  transition: background 2.0s ease, box-shadow 2.0s ease, border-color 2.0s ease, filter 2.0s ease;
+  transition: background 2.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 2.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 2.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              filter 2.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 2.0s ease;
 }
+
 .section-3:not(.expanded) .intro-cloud {
-  filter: blur(4px) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+  filter: blur(12px) drop-shadow(0 20px 45px rgba(0, 0, 0, 0.75));
 }
+
 .section-3:not(.expanded) .cloud-puff {
-  background: linear-gradient(180deg, #424957 0%, #292d3b 60%, #151821 100%);
+  background: radial-gradient(circle at 30% 25%, #4d5566 0%, #2d3240 45%, #13161f 100%);
   box-shadow: 
-    inset -6px -6px 12px rgba(0, 0, 0, 0.5), 
-    inset 6px 6px 12px rgba(255, 255, 255, 0.07);
-  border-color: rgba(0, 0, 0, 0.4);
+    inset -15px -15px 30px rgba(0, 0, 0, 0.8), 
+    inset 10px 10px 20px rgba(255, 255, 255, 0.04);
+  border-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Realistic Noise Texture for Stormy State */
+.section-3:not(.expanded) .cloud-puff::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: cloudNoiseDrift 10s steps(10) infinite;
+}
+
+@keyframes cloudNoiseDrift {
+  0% { transform: translate(0,0); }
+  10% { transform: translate(-1%,-1%); }
+  20% { transform: translate(1%,1%); }
+  30% { transform: translate(-2%,1%); }
+  40% { transform: translate(1%,-2%); }
+  50% { transform: translate(-1%,2%); }
+  60% { transform: translate(2%,1%); }
+  70% { transform: translate(-2%,-1%); }
+  80% { transform: translate(1%,2%); }
+  90% { transform: translate(-1%,-2%); }
+  100% { transform: translate(0,0); }
 }
 
 .footer-clouds-container {
