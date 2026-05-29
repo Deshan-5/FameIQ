@@ -961,75 +961,31 @@ section,
   box-shadow: 0 0 40px rgba(112, 0, 255, 0.3);
 }
 
-/* --- Cinematic Video Marquee Section --- */
+/* --- Logo Marquee Section --- */
 .section-2.no-padding {
   background: var(--c-bg);
-  padding: clamp(2rem, 5vh, 4rem) 0;
+  padding-top: 0;
+  padding-bottom: clamp(1.5rem, 4vh, 2.25rem);
 }
 .logo-master {
-  grid-row-gap: clamp(1.5rem, 4vh, 3rem);
+  grid-row-gap: clamp(1rem, 3vh, 2.25rem);
   flex-flow: column;
   width: 100%;
   display: flex;
 }
 .main-container { max-width: 1800px; padding-left: 32px; padding-right: 32px; margin: 0 auto; width: 100%; }
 .section-divider { border-bottom: 1px solid var(--c-line); width: 100%; height: 0; }
-.master-marquees { overflow: hidden; padding: 1rem 0; }
+.master-marquees { overflow: hidden; }
 .marquee-text-wrap {
   grid-column-gap: 30px;
   align-items: center;
   display: flex;
   width: max-content;
-  animation: marquee 60s linear infinite; /* Slower for videos */
+  animation: marquee 48s linear infinite;
 }
 .single-text-marquee { grid-column-gap: 30px; flex: none; align-items: center; display: flex; }
-
-.marquee-video-item {
-  width: 280px;
-  aspect-ratio: 16 / 9;
-  flex: none;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0a0a0f;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  position: relative;
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-.marquee-video-item:hover {
-  transform: translateY(-8px) scale(1.08);
-  border-color: var(--c-accent);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 15px rgba(112, 0, 255, 0.2);
-  z-index: 20;
-}
-.video-mini-slot {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  background: radial-gradient(circle at center, #161621 0%, #0a0a0f 100%);
-}
-.video-mini-slot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
-  z-index: 1;
-}
-.video-mini-slot::after {
-  content: attr(data-label);
-  position: relative;
-  z-index: 2;
-  font-family: var(--f-label);
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  color: rgba(255, 255, 255, 0.4);
-  text-transform: uppercase;
-}
-
+.marquee-logo { display: grid; place-items: center; width: 160px; height: 70px; flex: none; }
+.marquee-logo.larger { height: 80px; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* --- Services Section --- */
