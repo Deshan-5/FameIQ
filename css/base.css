@@ -1,0 +1,104 @@
+/* ==========================================================================
+   FAMEIQ — Design System
+   Typography: Clash Display (headlines), Cabinet Grotesk (body), Barlow Condensed (labels)
+   Palette: Deep black dominant, #7000FF accent, #00c3ff sky blue CTA burst
+   ========================================================================== */
+
+/* --- Design Tokens --- */
+:root {
+  /* Color - Light Mode (Default) */
+  --c-bg: #ffffff;
+  --c-surface: #f8f8fa;
+  --c-surface-2: #eeeef2;
+  --c-text: #000000;
+  --c-text-muted: #555566;
+  --c-accent: #7000FF;
+  --c-accent-light: #8a2be2;
+  --c-gold: #aedbf2;
+  --c-gold-warm: #d9f1fc;
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-line: rgba(0, 0, 0, 0.06);
+  --c-line-strong: rgba(0, 0, 0, 0.12);
+  --glow-opacity: 0.08;
+  --c-nav-bg: rgba(255, 255, 255, 0.6);
+  --c-nav-scrolled: rgba(255, 255, 255, 0.85);
+
+  /* Typography */
+  --f-display: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+  --f-body: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+  --f-label: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+
+  /* Spacing */
+  --s-xs: 0.25rem;
+  --s-sm: 0.5rem;
+  --s-md: 1rem;
+  --s-lg: 2rem;
+  --s-xl: 4rem;
+  --s-2xl: 6rem;
+  --s-3xl: 10rem;
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Transitions */
+  --t-fast: 0.2s;
+  --t-normal: 0.4s;
+  --t-slow: 0.8s;
+
+  /* Layout */
+  --nav-height: 72px;
+  --max-width: 1400px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Color - Dark Mode */
+[data-theme="dark"] {
+  --c-bg: #000000;
+  --c-surface: #0b0b0c;
+  --c-surface-2: #141416;
+  --c-text: #ffffff;
+  --c-text-muted: #9c9cae;
+  --c-accent: #7000FF;
+  --c-accent-light: #9b4dff;
+  --c-line: rgba(255, 255, 255, 0.08);
+  --c-line-strong: rgba(255, 255, 255, 0.15);
+  --glow-opacity: 0.25;
+  --c-nav-bg: rgba(0, 0, 0, 0.6);
+  --c-nav-scrolled: rgba(0, 0, 0, 0.85);
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  color: var(--c-text);
+  background: var(--c-bg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color var(--t-normal) var(--ease-out), color var(--t-normal) var(--ease-out);
+}
+a { color: inherit; text-decoration: none; }
+img { object-fit: cover; width: 100%; max-width: 100%; height: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: transparent; }
+ul, ol { list-style: none; }
+
+/* --- Utility --- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.overflow-hidden { overflow: hidden; }

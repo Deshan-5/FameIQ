@@ -1,0 +1,672 @@
+// GSAP Scroll Animations & Multi-media Elements
+
+import { currentTheme, setUpdateParticlesTheme } from './theme.js';
+import { openContactModal } from './modal.js';
+
+export function initScrollProgress() {
+    const bar = document.querySelector('.scroll-progress');
+    if (!bar) return;
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = progress + '%';
+    }, { passive: true });
+  }
+export function initFloatingCTA() {
+    const cta = document.getElementById('floating-cta');
+    if (!cta) return;
+
+    const heroSection = document.querySelector('.hero');
+    if (!heroSection) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          cta.classList.remove('visible');
+        } else {
+          cta.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    observer.observe(heroSection);
+
+    // Also handle as contact trigger
+    cta.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modal = document.getElementById('contact-modal');
+      if (modal) {
+        openContactModal();
+      }
+    });
+  }
+export function initMobileMenu() {
+    const menuButton = document.querySelector('.menu-button-2');
+    const navMenu = document.querySelector('.nav-menu');
+    if (!menuButton || !navMenu) return;
+
+    menuButton.addEventListener('click', () => {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', !isExpanded);
+      menuButton.classList.toggle('is-active');
+      navMenu.classList.toggle('is-active');
+      document.body.classList.toggle('nav-open');
+    });
+
+    const navLinks = navMenu.querySelectorAll('.nav-link, .footer-link-text');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.classList.remove('is-active');
+        navMenu.classList.remove('is-active');
+        document.body.classList.remove('nav-open');
+      });
+    });
+  }
+export function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#' || targetId === '#contact') return; // contact handled by modal
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+export function initHeaderScroll() {
+    const header = document.querySelector('.nav-wrap');
+    if (!header) return;
+
+    let lastScroll = 0;
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const currentScroll = window.scrollY;
+          if (currentScroll > lastScroll && currentScroll > 200) {
+            header.classList.add('nav-hidden');
+          } else {
+            header.classList.remove('nav-hidden');
+          }
+          if (currentScroll > 50) {
+            header.classList.add('nav-scrolled');
+          } else {
+            header.classList.remove('nav-scrolled');
+          }
+          lastScroll = currentScroll;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+export function initScrollAnimations() {
+    // Intro section color transition (circle-expand gold background)
+    const introSection = document.querySelector('.section-home-intro');
+    if (introSection) {
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        // Use GSAP ScrollTrigger for smooth scrubbed animation
+        ScrollTrigger.create({
+          trigger: introSection,
+          start: 'top 80%',
+          end: 'top 30%',
+          onEnter: () => introSection.classList.add('expanded'),
+          onLeaveBack: () => introSection.classList.remove('expanded'),
+        });
+      } else {
+        // Fallback to IntersectionObserver
+        const introObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              introSection.classList.add('expanded');
+            } else {
+              introSection.classList.remove('expanded');
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -20% 0px' });
+        introObserver.observe(introSection);
+      }
+    }
+
+    // Reveal animations
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Scale-grid images parallax reveal
+    const gridImages = document.querySelectorAll('.scale-grid-images');
+    if (gridImages.length && typeof gsap !== 'undefined') {
+      gridImages.forEach((img, i) => {
+        gsap.fromTo(img,
+          { opacity: 0, scale: 0.85, y: 60 },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: img,
+              start: 'top 90%',
+              end: 'top 40%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      });
+    }
+
+    // GSAP-powered service card stagger
+    if (typeof gsap !== 'undefined') {
+      const serviceCards = document.querySelectorAll('.home-services-item');
+      if (serviceCards.length) {
+        gsap.fromTo(serviceCards,
+          { opacity: 0, y: 80, rotateX: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 0.9,
+            stagger: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.home-services-grid',
+              start: 'top 80%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      }
+
+      // CTA section - radial glow animation
+      const ctaWrapper = document.querySelector('.cta-wrapper');
+      if (ctaWrapper) {
+        gsap.fromTo(ctaWrapper,
+          { '--glow-scale': 0 },
+          {
+            '--glow-scale': 1,
+            scrollTrigger: {
+              trigger: ctaWrapper,
+              start: 'top 70%',
+              end: 'center center',
+              scrub: 1,
+            }
+          }
+        );
+      }
+
+      // Footer text wave
+      const footerHeadings = document.querySelectorAll('.footer-heading');
+      footerHeadings.forEach(heading => {
+        gsap.fromTo(heading,
+          { y: 80, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      });
+
+      // Footer logo
+      const footerLogo = document.querySelector('.footer-bottom-content .nav-logo-image');
+      if (footerLogo) {
+        gsap.fromTo(footerLogo,
+          { scale: 0.7, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: footerLogo,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      }
+
+      // About page metrics count-up
+      const metricNumbers = document.querySelectorAll('.about-metric-number');
+      if (metricNumbers.length) {
+        metricNumbers.forEach(num => {
+          const target = parseInt(num.getAttribute('data-target'), 10) || 0;
+          const obj = { value: 0 };
+          gsap.fromTo(obj, 
+            { value: 0 }, 
+            {
+              value: target,
+              duration: 2.2,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: num,
+                start: 'top 85%',
+                toggleActions: 'play none none none',
+              },
+              onUpdate: () => {
+                const val = Math.floor(obj.value);
+                num.textContent = val < 10 ? '0' + val : val;
+              }
+            }
+          );
+        });
+      }
+
+      // Founders section card stagger reveal
+      const founderCards = document.querySelectorAll('.founder-card');
+      if (founderCards.length) {
+        gsap.fromTo(founderCards,
+          { opacity: 0, y: 50, scale: 0.95 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.founders-grid',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      }
+    }
+  }
+export function initHeroReel() {
+    const track = document.getElementById('hero-reel');
+    if (!track) return;
+
+    // Use GSAP if available, else CSS animation fallback
+    if (typeof gsap !== 'undefined') {
+      // Remove any CSS animation
+      track.style.animation = 'none';
+
+      // Calculate the width of one set of items (first 10)
+      const items = track.querySelectorAll('.reel-item');
+      const halfCount = Math.floor(items.length / 2);
+      let totalWidth = 0;
+      for (let i = 0; i < halfCount; i++) {
+        totalWidth += items[i].offsetWidth + 40; // gap matches CSS gap (40px)
+      }
+
+      const tl = gsap.to(track, {
+        x: -totalWidth,
+        duration: 55, // Slower marquee duration
+        ease: 'none',
+        repeat: -1,
+        modifiers: {
+          x: gsap.utils.unitize(x => parseFloat(x) % totalWidth)
+        }
+      });
+
+      // Pause on hover
+      const sliderWrapper = document.querySelector('.hero-slider-wrapper');
+      if (sliderWrapper) {
+        sliderWrapper.addEventListener('mouseenter', () => gsap.to(tl, { timeScale: 0.3, duration: 0.5 }));
+        sliderWrapper.addEventListener('mouseleave', () => gsap.to(tl, { timeScale: 1, duration: 0.5 }));
+      }
+    } else {
+      // CSS fallback - just use the existing animation
+      track.style.animation = 'marquee 30s linear infinite';
+    }
+  }
+export function initZoomReveal() {
+    const grid = document.getElementById('zoom-grid');
+    const wrapper = document.querySelector('.zoom-reveal-wrapper');
+    const sticky = document.querySelector('.zoom-reveal-sticky');
+    const glowBg = document.querySelector('.zoom-glow-bg');
+    const centerItem = document.querySelector('.zoom-grid-center');
+    const centerInner = centerItem ? centerItem.querySelector('.zoom-item-inner') : null;
+    
+    if (!grid || !wrapper || !sticky || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+    // We only perform the scroll zoom on desktop viewports
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (isMobile) {
+      grid.classList.add('zoomed-out');
+      return;
+    }
+
+    // Surround items start styled to float in
+    const surroundingItems = document.querySelectorAll('.zoom-grid-item:not(.zoom-grid-center)');
+
+    // Create GSAP ScrollTrigger timeline with smooth inertial scrub
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: wrapper,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1.8, // Inertial scroll easing
+        pin: sticky, // Pin the sticky element itself!
+        pinSpacing: false, // Do not add spacing because parent wrapper has 300vh height
+        onUpdate: (self) => {
+          if (self.progress > 0.85) {
+            grid.classList.add('zoomed-out');
+          } else {
+            grid.classList.remove('zoomed-out');
+          }
+        }
+      }
+    });
+
+    // 1. Initial State:
+    // Scale the entire grid up so the center item covers the viewport.
+    // Center item inner element has 0px border-radius (full screen).
+    // Surrounding items start deep in 3D perspective space, blurred and rotated.
+    gsap.set(grid, { scale: 3.5 });
+    if (centerInner) {
+      gsap.set(centerInner, { 
+        borderRadius: '0px',
+        boxShadow: '0 0 0 rgba(0, 0, 0, 0)'
+      });
+    }
+    if (glowBg) {
+      gsap.set(glowBg, { opacity: 0, scale: 0.6 });
+    }
+    
+    surroundingItems.forEach(item => {
+      // Choose organic initial position in 3D perspective space
+      const randomRotX = gsap.utils.random(-25, 25);
+      const randomRotY = gsap.utils.random(-25, 25);
+      const randomRotZ = gsap.utils.random(-10, 10);
+      const randomScale = gsap.utils.random(1.4, 1.8);
+      gsap.set(item, { 
+        opacity: 0, 
+        scale: randomScale,
+        z: 350,
+        rotationX: randomRotX,
+        rotationY: randomRotY,
+        rotationZ: randomRotZ,
+        filter: 'blur(12px)'
+      });
+    });
+
+    // 2. Timeline Animations:
+    tl.to(grid, {
+      scale: 1,
+      ease: 'power2.inOut'
+    }, 0);
+
+    if (glowBg) {
+      tl.to(glowBg, {
+        opacity: 1,
+        scale: 1.25,
+        ease: 'power2.inOut'
+      }, 0);
+    }
+
+    tl.to(surroundingItems, {
+      opacity: 1,
+      scale: 1,
+      z: 0,
+      rotationX: 0,
+      rotationY: 0,
+      rotationZ: 0,
+      filter: 'blur(0px)',
+      stagger: {
+        amount: 0.25,
+        from: 'center'
+      },
+      ease: 'power3.inOut'
+    }, 0);
+
+    if (centerInner) {
+      tl.to(centerInner, {
+        borderRadius: '12px',
+        boxShadow: '0 25px 60px rgba(112, 0, 255, 0.16)',
+        ease: 'power2.inOut'
+      }, 0);
+    }
+
+    // 3. 3D Parallax Card Tilt Hover Effect (active when zoomed out)
+    const cards = document.querySelectorAll('.zoom-grid-item');
+    cards.forEach(card => {
+      const inner = card.querySelector('.zoom-item-inner');
+      if (!inner) return;
+
+      card.addEventListener('mousemove', (e) => {
+        // Only allow tilt when the scroll zoom-out is fully complete
+        if (!grid.classList.contains('zoomed-out')) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        // Calculate tilt angles based on mouse position relative to center of card
+        const rotateX = (centerY - y) / (centerY / 10); // Max 10 degrees tilt on X
+        const rotateY = (x - centerX) / (centerX / 10); // Max 10 degrees tilt on Y
+        
+        gsap.to(inner, {
+          rotationX: rotateX,
+          rotationY: rotateY,
+          scale: 1.03, // Subtle lift
+          boxShadow: '0 20px 40px rgba(112, 0, 255, 0.18)',
+          duration: 0.3,
+          ease: 'power1.out',
+          overwrite: 'auto'
+        });
+      });
+
+      card.addEventListener('mouseleave', () => {
+        const isCenter = card.classList.contains('zoom-grid-center');
+        gsap.to(inner, {
+          rotationX: 0,
+          rotationY: 0,
+          scale: 1,
+          boxShadow: isCenter ? '0 25px 60px rgba(112, 0, 255, 0.16)' : '0 0 0 rgba(0, 0, 0, 0)',
+          duration: 0.6,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+      });
+    });
+
+    // Refresh ScrollTrigger to compute bounds correctly
+    ScrollTrigger.refresh();
+  }
+export function initParticleField() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+
+    // Performance: detect capabilities
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 600 : 1500;
+    const dpr = Math.min(window.devicePixelRatio, 2);
+
+    // Scene setup
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+    camera.position.z = 5;
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      alpha: true,
+      antialias: false,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.setPixelRatio(dpr);
+    renderer.setClearColor(0x000000, 0);
+
+    // Particle geometry
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const velocities = new Float32Array(particleCount * 3);
+    const sizes = new Float32Array(particleCount);
+
+    for (let i = 0; i < particleCount; i++) {
+      const i3 = i * 3;
+      positions[i3] = (Math.random() - 0.5) * 14;
+      positions[i3 + 1] = (Math.random() - 0.5) * 10;
+      positions[i3 + 2] = (Math.random() - 0.5) * 8;
+
+      velocities[i3] = (Math.random() - 0.5) * 0.003;
+      velocities[i3 + 1] = (Math.random() - 0.5) * 0.003;
+      velocities[i3 + 2] = (Math.random() - 0.5) * 0.002;
+
+      sizes[i] = Math.random() * 2.5 + 0.5;
+    }
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+    // Particle material — purple-ish glow
+    const material = new THREE.PointsMaterial({
+      color: 0x7000FF,
+      size: 0.035,
+      transparent: true,
+      opacity: 0.6,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true,
+    });
+
+    const particles = new THREE.Points(geometry, material);
+    scene.add(particles);
+
+    // Add a second layer of larger, dimmer particles for depth
+    const geometry2 = new THREE.BufferGeometry();
+    const positions2 = new Float32Array(Math.floor(particleCount / 3) * 3);
+    for (let i = 0; i < positions2.length; i += 3) {
+      positions2[i] = (Math.random() - 0.5) * 20;
+      positions2[i + 1] = (Math.random() - 0.5) * 14;
+      positions2[i + 2] = (Math.random() - 0.5) * 12 - 3;
+    }
+    geometry2.setAttribute('position', new THREE.BufferAttribute(positions2, 3));
+    const material2 = new THREE.PointsMaterial({
+      color: 0x3a0080,
+      size: 0.06,
+      transparent: true,
+      opacity: 0.25,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true,
+    });
+    const particles2 = new THREE.Points(geometry2, material2);
+    scene.add(particles2);
+
+    // Dynamic theme adjustment for particles
+    const updateParticlesTheme = function (theme) {
+      if (theme === 'dark') {
+        material.color.setHex(0x7000FF);
+        material.blending = THREE.AdditiveBlending;
+        material2.color.setHex(0x3a0080);
+        material2.blending = THREE.AdditiveBlending;
+        material2.opacity = 0.25;
+      } else {
+        material.color.setHex(0x7000FF);
+        material.blending = THREE.NormalBlending;
+        material2.color.setHex(0x999999);
+        material2.blending = THREE.NormalBlending;
+        material2.opacity = 0.15;
+      }
+      material.needsUpdate = true;
+      material2.needsUpdate = true;
+    };
+    
+    setUpdateParticlesTheme(updateParticlesTheme);
+
+    // Apply current theme properties on start
+    updateParticlesTheme(currentTheme);
+
+    // Mouse interaction
+    let mouseX = 0, mouseY = 0;
+    let targetMouseX = 0, targetMouseY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    // Device orientation for mobile
+    if (isMobile && window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', (e) => {
+        if (e.gamma !== null && e.beta !== null) {
+          targetMouseX = (e.gamma / 45);
+          targetMouseY = (e.beta / 45 - 1);
+        }
+      });
+    }
+
+    // Visibility gate — stop rendering when not visible
+    let isVisible = true;
+    const heroObserver = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+    }, { threshold: 0 });
+    heroObserver.observe(canvas);
+
+    // Render loop
+    let time = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isVisible) return;
+
+      time += 0.001;
+
+      // Smooth mouse follow
+      mouseX += (targetMouseX - mouseX) * 0.05;
+      mouseY += (targetMouseY - mouseY) * 0.05;
+
+      // Rotate particles based on mouse
+      particles.rotation.y = mouseX * 0.3;
+      particles.rotation.x = mouseY * 0.2;
+      particles2.rotation.y = mouseX * 0.15;
+      particles2.rotation.x = mouseY * 0.1;
+
+      // Drift particles
+      const pos = geometry.attributes.position.array;
+      for (let i = 0; i < particleCount; i++) {
+        const i3 = i * 3;
+        pos[i3] += velocities[i3];
+        pos[i3 + 1] += velocities[i3 + 1];
+        pos[i3 + 2] += velocities[i3 + 2];
+
+        // Wrap around
+        if (pos[i3] > 7) pos[i3] = -7;
+        if (pos[i3] < -7) pos[i3] = 7;
+        if (pos[i3 + 1] > 5) pos[i3 + 1] = -5;
+        if (pos[i3 + 1] < -5) pos[i3 + 1] = 5;
+      }
+      geometry.attributes.position.needsUpdate = true;
+
+      // Subtle pulse
+      material.opacity = 0.5 + Math.sin(time * 10) * 0.1;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Resize handler
+    function onResize() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+  }
