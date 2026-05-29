@@ -14,6 +14,27 @@
 </head>
 <body>
 
+  <!-- Preloader (Cinematic Shutter Split) -->
+  <div class="preloader" id="preloader" aria-hidden="false">
+    <div class="preloader-shutter preloader-shutter-left"></div>
+    <div class="preloader-shutter preloader-shutter-right"></div>
+    <div class="preloader-content">
+      <div class="preloader-logo">FAMEIQ</div>
+      <div class="preloader-counter-wrap">
+        <span class="preloader-counter">00</span><span class="preloader-percent">%</span>
+      </div>
+      <div class="preloader-progress-bar"><div class="preloader-progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Page Transition Overlay (SPA Easing) -->
+  <div class="page-transition-overlay is-active" id="page-transition-overlay" aria-hidden="false">
+    <div class="transition-content">
+      <div class="transition-logo"></div>
+      <div class="transition-progress-bar"><div class="transition-progress-fill"></div></div>
+    </div>
+  </div>
+
   <!-- Custom Cursor -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
@@ -81,10 +102,7 @@
               </div>
             </nav>
             <div class="nav-right">
-              <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" data-magnetic>
-                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              </button>
+
               <div class="nav-button-block"><a href="#contact" class="nav-button desktop" data-magnetic><div class="nav-button-glow-wrapper"><div class="nav-button-glow"></div></div><div class="nav-button-border"></div><div class="nav-button-inner desktop"><div class="nav-button-text">Get in touch</div></div><div class="nav-button-hover"></div></a></div>
               <button class="menu-button-2" type="button" aria-label="Toggle menu" aria-expanded="false"><div class="menu-open"><div class="text-block-2">MENU</div></div><div class="menu-close"><div class="text-block-2">CLOSE</div></div></button>
             </div>
@@ -143,6 +161,37 @@
 
     <!-- ABOUT / INTRO -->
     <section class="section-home-intro" id="about">
+      <!-- Floating Abstract Clouds -->
+      <div class="intro-clouds-container">
+        <div class="intro-cloud cloud-1">
+          <div class="cloud-puff puff-1"></div>
+          <div class="cloud-puff puff-2"></div>
+          <div class="cloud-puff puff-3"></div>
+          <div class="cloud-puff puff-4"></div>
+          <div class="cloud-puff puff-5"></div>
+        </div>
+        <div class="intro-cloud cloud-2">
+          <div class="cloud-puff puff-1"></div>
+          <div class="cloud-puff puff-2"></div>
+          <div class="cloud-puff puff-3"></div>
+          <div class="cloud-puff puff-4"></div>
+          <div class="cloud-puff puff-5"></div>
+          <div class="cloud-puff puff-6"></div>
+        </div>
+        <div class="intro-cloud cloud-3">
+          <div class="cloud-puff puff-1"></div>
+          <div class="cloud-puff puff-2"></div>
+          <div class="cloud-puff puff-3"></div>
+          <div class="cloud-puff puff-4"></div>
+        </div>
+        <div class="intro-cloud cloud-4">
+          <div class="cloud-puff puff-1"></div>
+          <div class="cloud-puff puff-2"></div>
+          <div class="cloud-puff puff-3"></div>
+          <div class="cloud-puff puff-4"></div>
+          <div class="cloud-puff puff-5"></div>
+        </div>
+      </div>
       <div class="padding-global">
         <div class="container-large">
           <div class="intro-wrapper">
@@ -183,10 +232,88 @@
           <div class="our-specialities-content">
             <div class="header reveal"><h2 class="heading-2">Our expertise</h2></div>
               <div class="home-services-grid gap">
-                <div class="home-services-item height reveal"><a href="videography.html" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">Videography</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We create content that connects with your audience, built on strategy and designed to deliver across platforms.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
-                <div class="home-services-item height reveal"><a href="websites.html" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">Website Design & Development</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We design user experiences that are intuitive, goal-driven, and built around real user behavior.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
-                <div class="home-services-item height reveal"><a href="digital-marketing.html" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">Digital Marketing</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We create high-converting social campaigns, performance ads, and digital strategies to build brand authority and drive growth.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
-                <div class="home-services-item height reveal"><a href="photography.html" class="card-wrapper"><div class="card is-first"><h3 class="text-size-xhuge text-weight-regular line-height-100">Photography</h3><div class="text-wrapper"><div class="text-size-regular santoshi">We create imagery rooted in strategy, shaped by insight, and built to perform across platforms.</div><div class="text-explore mobile">EXPLORE</div></div></div></a></div>
+                <div class="home-services-item height reveal">
+                  <a href="videography.html" class="card-wrapper">
+                    <div class="card-border-glow"></div>
+                    <div class="card-lens">
+                      <div class="card-lens-image" style="background-image: url('images/portfolio-film.png');"></div>
+                    </div>
+                    <div class="card is-first">
+                      <div class="card-aurora" style="--aurora-color: rgba(112, 0, 255, 0.16);"></div>
+                      <h3 class="text-size-xhuge text-weight-regular line-height-100">Videography</h3>
+                      <div class="text-wrapper">
+                        <div class="text-size-regular santoshi">We create content that connects with your audience, built on strategy and designed to deliver across platforms.</div>
+                        <div class="expertise-btn">
+                          <span class="expertise-btn-text">EXPLORE</span>
+                          <span class="expertise-btn-icon videography-icon">
+                            <span></span><span></span><span></span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="home-services-item height reveal">
+                  <a href="websites.html" class="card-wrapper">
+                    <div class="card-border-glow"></div>
+                    <div class="card-lens">
+                      <div class="card-lens-image" style="background-image: url('images/portfolio-webdesign.png');"></div>
+                    </div>
+                    <div class="card is-first">
+                      <div class="card-aurora" style="--aurora-color: rgba(0, 240, 255, 0.14);"></div>
+                      <h3 class="text-size-xhuge text-weight-regular line-height-100">Website Design & Development</h3>
+                      <div class="text-wrapper">
+                        <div class="text-size-regular santoshi">We design user experiences that are intuitive, goal-driven, and built around real user behavior.</div>
+                        <div class="expertise-btn">
+                          <span class="expertise-btn-text">EXPLORE</span>
+                          <span class="expertise-btn-icon websites-icon">&lt;/&gt;</span>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="home-services-item height reveal">
+                  <a href="digital-marketing.html" class="card-wrapper">
+                    <div class="card-border-glow"></div>
+                    <div class="card-lens">
+                      <div class="card-lens-image" style="background-image: url('images/portfolio-branding.png');"></div>
+                    </div>
+                    <div class="card is-first">
+                      <div class="card-aurora" style="--aurora-color: rgba(255, 0, 127, 0.14);"></div>
+                      <h3 class="text-size-xhuge text-weight-regular line-height-100">Digital Marketing</h3>
+                      <div class="text-wrapper">
+                        <div class="text-size-regular santoshi">We create high-converting social campaigns, performance ads, and digital strategies to build brand authority and drive growth.</div>
+                        <div class="expertise-btn">
+                          <span class="expertise-btn-text">EXPLORE</span>
+                          <span class="expertise-btn-icon marketing-icon">
+                            <span class="dot"></span><span class="ping"></span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="home-services-item height reveal">
+                  <a href="photography.html" class="card-wrapper">
+                    <div class="card-border-glow"></div>
+                    <div class="card-lens">
+                      <div class="card-lens-image" style="background-image: url('images/portfolio-product.png');"></div>
+                    </div>
+                    <div class="card is-first">
+                      <div class="card-aurora" style="--aurora-color: rgba(254, 189, 21, 0.14);"></div>
+                      <h3 class="text-size-xhuge text-weight-regular line-height-100">Photography</h3>
+                      <div class="text-wrapper">
+                        <div class="text-size-regular santoshi">We create imagery rooted in strategy, shaped by insight, and built to perform across platforms.</div>
+                        <div class="expertise-btn">
+                          <span class="expertise-btn-text">EXPLORE</span>
+                          <span class="expertise-btn-icon photography-icon">
+                            <span class="shutter-circle"></span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
               </div>
           </div>
           <a href="#contact" class="primary-button reveal" data-magnetic><div class="button-wrapper"><div class="button-content"><div class="caps text-weight-medium">contact us</div></div><div class="button-primary-text"><div class="text-size-small">Let's create something together</div></div></div></a>
@@ -194,24 +321,21 @@
       </div>
     </section>
 
-    <!-- WORK / PORTFOLIO GRID -->
+    <!-- WORK / PORTFOLIO GRID — Scroll Zoom Reveal -->
     <section class="section-4" id="work">
-      <div class="sticky-wrapper">
-        <div class="sticky-images">
-          <div class="scale-grid">
-            <div class="scale-grid-images"><img src="images/portfolio-film.png" alt="Cinematic film work"></div>
-            <div class="scale-grid-images"><img src="images/portfolio-product.png" alt="Product photography"></div>
-            <div class="scale-grid-images"><img src="images/portfolio-branding.png" alt="Brand identity"></div>
-          </div>
-          <div class="scale-grid">
-            <div class="scale-grid-images"><img src="images/portfolio-webdesign.png" alt="Web design work"></div>
-            <div class="scale-grid-images"><img src="images/portfolio-cgi.png" alt="CGI render"></div>
-            <div class="scale-grid-images"><img src="images/portfolio-product.png" alt="Product work"></div>
-          </div>
-          <div class="scale-grid">
-            <div class="scale-grid-images"><img src="images/portfolio-cgi.png" alt="3D animation"></div>
-            <div class="scale-grid-images"><img src="images/portfolio-film.png" alt="Film production"></div>
-            <div class="scale-grid-images"><img src="images/portfolio-branding.png" alt="Branding work"></div>
+      <div class="zoom-reveal-wrapper">
+        <div class="zoom-reveal-sticky">
+          <div class="zoom-glow-bg"></div>
+          <div class="zoom-reveal-grid" id="zoom-grid">
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-film.png" alt="Cinematic film work"></div></div>
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-product.png" alt="Product photography"></div></div>
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-branding.png" alt="Brand identity"></div></div>
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-webdesign.png" alt="Web design work"></div></div>
+            <div class="zoom-grid-item zoom-grid-center"><div class="zoom-item-inner"><img src="images/portfolio-cgi.png" alt="CGI render"></div></div>
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-product.png" alt="Product work"></div></div>
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-cgi.png" alt="3D animation"></div></div>
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-film.png" alt="Film production"></div></div>
+            <div class="zoom-grid-item"><div class="zoom-item-inner"><img src="images/portfolio-branding.png" alt="Branding work"></div></div>
           </div>
         </div>
       </div>
@@ -234,6 +358,52 @@
 
   <!-- FOOTER -->
   <section class="section-3">
+    <!-- Lightning Flash overlay -->
+    <div class="lightning-flash"></div>
+    <!-- Glowing Crescent Moon -->
+    <div class="footer-moon"></div>
+    <!-- Floating Abstract Clouds -->
+    <div class="footer-clouds-container">
+      <div class="intro-cloud cloud-1">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+        <div class="cloud-puff puff-5"></div>
+      </div>
+      <div class="intro-cloud cloud-2">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+        <div class="cloud-puff puff-5"></div>
+        <div class="cloud-puff puff-6"></div>
+      </div>
+      <div class="intro-cloud cloud-3">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+      </div>
+      <div class="intro-cloud cloud-4">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+        <div class="cloud-puff puff-5"></div>
+      </div>
+    </div>
+
+    <!-- Slider Switch -->
+    <div class="footer-slider-wrapper">
+      <div class="footer-slider-track">
+        <div class="footer-slider-label">SLIDE TO TRANSFORM</div>
+        <div class="footer-slider-knob">
+          <span class="knob-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
     <div class="container footer">
       <div class="footer-wrapper">
         <div class="footer-top-content">
@@ -270,7 +440,7 @@
         <div class="footer-bottom-content">
           <div class="overflow-hidden"><h2 class="footer-heading">WE</h2></div>
           <div class="overflow-hidden"><h2 class="footer-heading">ARE</h2></div>
-          <div class="overflow-hidden"><h2 class="footer-heading">FAMEIQ</h2></div>
+          <div class="overflow-hidden"><h2 class="footer-heading footer-brand-text">FAMEIQ</h2></div>
         </div>
       </div>
     </div>

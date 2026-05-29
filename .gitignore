@@ -42,3 +42,6 @@ build/
 .next/
 out/
 .serve/
+
+# Project asset files
+images/

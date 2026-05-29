@@ -10,6 +10,14 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Page Transition Overlay (SPA Easing) -->
+  <div class="page-transition-overlay is-active" id="page-transition-overlay" aria-hidden="false">
+    <div class="transition-content">
+      <div class="transition-logo"></div>
+      <div class="transition-progress-bar"><div class="transition-progress-fill"></div></div>
+    </div>
+  </div>
+
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -35,12 +43,7 @@
                 <div class="side-menu-text-wrap"><a href="index.html#services" class="text-weight-medium nav-link">our services</a><div class="underline"></div></div>
                 <div class="side-menu-text-wrap"><a href="about.html" class="text-weight-medium nav-link">About us</a><div class="underline"></div></div>
               </div>
-            </nav>
             <div class="nav-right">
-              <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" data-magnetic>
-                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              </button>
               <div class="nav-button-block"><a href="index.html#contact" class="nav-button desktop" data-magnetic><div class="nav-button-glow-wrapper"><div class="nav-button-glow"></div></div><div class="nav-button-border"></div><div class="nav-button-inner desktop"><div class="nav-button-text">Get in touch</div></div><div class="nav-button-hover"></div></a></div>
             </div>
           </div>
@@ -136,6 +139,52 @@
 
   <!-- FOOTER -->
   <section class="section-3">
+    <!-- Lightning Flash overlay -->
+    <div class="lightning-flash"></div>
+    <!-- Glowing Crescent Moon -->
+    <div class="footer-moon"></div>
+    <!-- Floating Abstract Clouds -->
+    <div class="footer-clouds-container">
+      <div class="intro-cloud cloud-1">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+        <div class="cloud-puff puff-5"></div>
+      </div>
+      <div class="intro-cloud cloud-2">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+        <div class="cloud-puff puff-5"></div>
+        <div class="cloud-puff puff-6"></div>
+      </div>
+      <div class="intro-cloud cloud-3">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+      </div>
+      <div class="intro-cloud cloud-4">
+        <div class="cloud-puff puff-1"></div>
+        <div class="cloud-puff puff-2"></div>
+        <div class="cloud-puff puff-3"></div>
+        <div class="cloud-puff puff-4"></div>
+        <div class="cloud-puff puff-5"></div>
+      </div>
+    </div>
+
+    <!-- Slider Switch -->
+    <div class="footer-slider-wrapper">
+      <div class="footer-slider-track">
+        <div class="footer-slider-label">SLIDE TO TRANSFORM</div>
+        <div class="footer-slider-knob">
+          <span class="knob-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
     <div class="container footer">
       <div class="footer-wrapper">
         <div class="footer-top-content">
@@ -172,7 +221,7 @@
         <div class="footer-bottom-content">
           <div class="overflow-hidden"><h2 class="footer-heading">WE</h2></div>
           <div class="overflow-hidden"><h2 class="footer-heading">ARE</h2></div>
-          <div class="overflow-hidden"><h2 class="footer-heading">FAMEIQ</h2></div>
+          <div class="overflow-hidden"><h2 class="footer-heading footer-brand-text">FAMEIQ</h2></div>
         </div>
       </div>
     </div>
