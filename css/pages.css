@@ -2161,24 +2161,37 @@
    PORTFOLIO RESPONSIVE
    ========================================================================== */
 @media screen and (max-width: 991px) {
-  .port-hero { padding-bottom: 6vh; }
-  .port-hero-title { font-size: clamp(4rem, 12vw, 8rem); }
-  .photo-masonry { grid-template-columns: repeat(2, 1fr); }
+  .port-hero { padding-bottom: 6vh; min-height: 80vh; }
+  .port-hero-title { font-size: clamp(3.5rem, 12vw, 6rem); }
+  .port-hero-sub { max-width: 100%; font-size: 1rem; }
+  .photo-masonry { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .photo-pano { grid-column: span 2; }
-  .video-grid { grid-template-columns: repeat(2, 1fr); }
+  .video-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .video-card--hero { grid-column: 1 / -1; }
   .web-showcase { grid-template-columns: 1fr; gap: 2rem; }
   .web-showcase--reverse { direction: ltr; }
   .dm-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media screen and (max-width: 640px) {
-  .port-hero-title { font-size: clamp(3rem, 16vw, 5rem); }
-  .port-gallery-container { padding: 0 20px; }
+
+@media screen and (max-width: 767px) {
+  .port-hero { min-height: 70vh; padding-top: 120px; }
+  .port-hero-title { font-size: clamp(3rem, 15vw, 4.5rem); line-height: 1; }
   .photo-masonry { grid-template-columns: 1fr; }
   .photo-pano { grid-column: span 1; }
   .video-grid { grid-template-columns: 1fr; }
+  .video-card--hero { grid-column: auto; }
+  
+  .video-letterbox-top, .video-letterbox-bot { height: 40px; }
+  .port-hero-label { font-size: 0.7rem; }
+  .port-hero-count { font-size: 0.75rem; margin-top: 1.5rem; }
+  .port-gallery-container { padding: 0 20px; }
   .dm-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
-  .video-letterbox-top, .video-letterbox-bot { height: 6%; }
+}
+
+@media screen and (max-width: 479px) {
+  .port-hero { min-height: 60vh; padding-bottom: 4vh; }
+  .port-hero-title { font-size: 2.75rem; }
+  .port-hero-sub { font-size: 0.9rem; margin-top: 1rem; }
 }
 
 /* ==========================================================================

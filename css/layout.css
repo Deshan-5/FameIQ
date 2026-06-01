@@ -989,11 +989,19 @@ body.nav-open { overflow: hidden; }
   .intro-wrapper { padding-top: 6rem; padding-bottom: 4rem; }
   .tertiary-button { width: 8rem; height: 8rem; font-size: 0.7rem; padding: 1rem; }
   .card { padding: 24px; min-height: 220px; }
-  .footer-heading { font-size: clamp(2.5rem, 13vw, 4rem); }
+  .footer-heading { font-size: clamp(2.5rem, 13vw, 4rem); line-height: 1.1; }
   .footer-wrapper { margin-top: 2rem; margin-bottom: 2em; }
+  
+  .footer-slider-track { height: 44px; padding: 4px; }
+  .footer-slider-knob { width: 36px; height: 36px; }
+  .footer-slider-label { font-size: 0.6rem; letter-spacing: 0.15em; }
+  
+  .footer-bottom-links { gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.5rem; }
+  .footer-link { font-size: 0.75rem; }
 
   .nav-container { column-gap: 0; position: relative; }
   .nav-brand { width: 56px; }
+  .nav-logo-image { height: 20px; width: 56px; }
   .nav-menu {
     flex: none;
     position: absolute;
