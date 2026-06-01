@@ -97,10 +97,7 @@ body {
 a { color: inherit; text-decoration: none; }
 img { object-fit: cover; width: 100%; max-width: 100%; height: 100%; display: block; }
 button { font: inherit; color: inherit; cursor: pointer; border: none; background: transparent; }
-@media screen and (max-width: 479px) {
-  body { font-size: 15px; }
-  :root { --nav-height: 64px; }
-}
+ul, ol { list-style: none; }
 
 /* --- Utility --- */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
