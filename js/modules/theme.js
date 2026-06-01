@@ -16,20 +16,9 @@ export function setUpdateParticlesTheme(fn) {
 }
 
 export function initTheme() {
-    const toggleBtn = document.getElementById('theme-toggle');
+    // Force light mode
+    setTheme('light');
     
-    // Determine initial theme
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
-    
-    // Apply theme
-    setTheme(initialTheme);
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        setTheme(nextTheme);
-      });
-    }
+    // Clear any saved dark theme preference
+    localStorage.removeItem('theme');
   }

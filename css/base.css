@@ -54,22 +54,6 @@
   --container-padding: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Color - Dark Mode */
-[data-theme="dark"] {
-  --c-bg: #000000;
-  --c-surface: #0b0b0c;
-  --c-surface-2: #141416;
-  --c-text: #ffffff;
-  --c-text-muted: #9c9cae;
-  --c-accent: #7000FF;
-  --c-accent-light: #9b4dff;
-  --c-line: rgba(255, 255, 255, 0.08);
-  --c-line-strong: rgba(255, 255, 255, 0.15);
-  --glow-opacity: 0.25;
-  --c-nav-bg: rgba(0, 0, 0, 0.6);
-  --c-nav-scrolled: rgba(0, 0, 0, 0.85);
-}
-
 /* --- Reset --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
